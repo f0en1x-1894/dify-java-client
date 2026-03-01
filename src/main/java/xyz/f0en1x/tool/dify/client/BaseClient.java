@@ -28,19 +28,17 @@ public abstract class BaseClient {
 
     private static final AtomicBoolean initialized = new AtomicBoolean(false);
 
-    protected static volatile DifyApiProperties properties;
+    protected static final ObjectMapper objectMapper = new ObjectMapper()
+        .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+        .configure(DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES, false)
+        .configure(DeserializationFeature.FAIL_ON_UNRESOLVED_OBJECT_IDS, false)
+        .configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false)
+        .setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
 
     /**
      * 共享的HTTP客户端实例，所有服务实例共用，避免重复创建
      */
     private static OkHttpClient sharedClient;
-
-    private static final ObjectMapper objectMapper = new ObjectMapper()
-            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-            .configure(DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES, false)
-            .configure(DeserializationFeature.FAIL_ON_UNRESOLVED_OBJECT_IDS, false)
-            .configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false)
-            .setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
 
     private static final Converter.Factory converterFactory = JacksonConverterFactory.create(objectMapper);
 
@@ -49,8 +47,7 @@ public abstract class BaseClient {
      *
      * @param apiProperties API配置属性
      */
-    public static void createSharedClient(DifyApiProperties apiProperties) {
-        properties = apiProperties;
+    public static OkHttpClient createSharedClient(DifyApiProperties apiProperties) {
         OkHttpClient.Builder clientBuilder = new OkHttpClient.Builder()
             .callTimeout(apiProperties.getCallTimeoutSeconds(), java.util.concurrent.TimeUnit.SECONDS)
             .readTimeout(apiProperties.getReadTimeoutSeconds(), java.util.concurrent.TimeUnit.SECONDS)
@@ -60,7 +57,13 @@ public abstract class BaseClient {
                 .setLevel(okhttp3.logging.HttpLoggingInterceptor.Level.BODY));
         }
         clientBuilder.addInterceptor(new AuthInterceptor(apiProperties.getApiKey()));
-        sharedClient = clientBuilder.build();
+        return clientBuilder.build();
+    }
+
+    protected static void initSharedClient(DifyApiProperties apiProperties) {
+        if (initialized.compareAndSet(false, true)) {
+            sharedClient = createSharedClient(apiProperties);
+        }
     }
 
     /**
@@ -75,9 +78,7 @@ public abstract class BaseClient {
         if (apiProperties == null) {
             throw new IllegalArgumentException("API properties cannot be null");
         }
-        if (initialized.compareAndSet(false, true)) {
-            createSharedClient(apiProperties);
-        }
+        initSharedClient(apiProperties);
         return createService(serviceClass, apiProperties.getBaseUrl(), sharedClient);
     }
 

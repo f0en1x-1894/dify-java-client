@@ -16,6 +16,7 @@ import java.util.UUID;
 public interface FilesApi {
   /**
    * File Preview
+   * <p>
    * Preview or download uploaded files. This endpoint allows you to access files that have been previously uploaded via the File Upload API. Files can only be accessed if they belong to messages within the requesting application.
    * @param fileId The unique identifier of the file to preview, obtained from the File Upload API response. (required)
    * @param asAttachment Whether to force download the file as an attachment. Default is &#x60;false&#x60; (preview in browser). (optional, default to false)
@@ -27,19 +28,8 @@ public interface FilesApi {
   );
 
   /**
-   * File Preview
-   * Preview or download uploaded files. This endpoint allows you to access files that have been previously uploaded via the File Upload API. Files can only be accessed if they belong to messages within the requesting application.
-   * @param fileId The unique identifier of the file to preview, obtained from the File Upload API response. (required)
-   * @param asAttachment Whether to force download the file as an attachment. Default is &#x60;false&#x60; (preview in browser). (optional, default to false)
-   * @return Call&lt;ResponseBody&gt;
-   */
-  @GET("files/{file_id}/preview")
-  Call<ResponseBody> previewChatFile_0(
-    @Path("file_id") UUID fileId, @Query("as_attachment") Boolean asAttachment
-  );
-
-  /**
    * File Upload
+   * <p>
    * Upload a file (currently only images are supported) for use when sending messages, enabling multimodal understanding of images and text. Supports png, jpg, jpeg, webp, gif formats. Uploaded files are for use by the current end-user only.
    * @param _file The file to be uploaded. Supported image types: png, jpg, jpeg, webp, gif. (required)
    * @param user User identifier, defined by the developer&#39;s rules, must be unique within the application. **Note**: The Service API does not share conversations created by the WebApp. Conversations created through the API are isolated from those created in the WebApp interface. (required)
@@ -48,20 +38,7 @@ public interface FilesApi {
   @Multipart
   @POST("files/upload")
   Call<FileUploadResponse> uploadChatFile(
-    @Part MultipartBody.Part _file, @Part("user") String user
-  );
-
-  /**
-   * File Upload
-   * Upload a file (currently only images are supported) for use when sending messages, enabling multimodal understanding of images and text. Supports png, jpg, jpeg, webp, gif formats. Uploaded files are for use by the current end-user only.
-   * @param _file The file to be uploaded. Supported image types: png, jpg, jpeg, webp, gif. (required)
-   * @param user User identifier, defined by the developer&#39;s rules, must be unique within the application. **Note**: The Service API does not share conversations created by the WebApp. Conversations created through the API are isolated from those created in the WebApp interface. (required)
-   * @return Call&lt;FileUploadResponse&gt;
-   */
-  @Multipart
-  @POST("files/upload")
-  Call<FileUploadResponse> uploadChatFile_0(
-    @Part MultipartBody.Part _file, @Part("user") String user
+    @Part("file") MultipartBody.Part _file, @Part("user") String user
   );
 
 }

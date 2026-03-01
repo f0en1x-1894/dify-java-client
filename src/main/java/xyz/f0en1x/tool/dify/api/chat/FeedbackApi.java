@@ -25,18 +25,6 @@ public interface FeedbackApi {
   );
 
   /**
-   * Get feedbacks of application
-   * Get application&#39;s feedbacks.
-   * @param page (optional) Pagination page number. Default: 1 (optional, default to 1)
-   * @param limit (optional) Records per page. Default: 20 (optional, default to 20)
-   * @return Call&lt;AppFeedbacksResponse&gt;
-   */
-  @GET("app/feedbacks")
-  Call<AppFeedbacksResponse> getChatAppFeedbacks_0(
-    @Query("page") Integer page, @Query("limit") Integer limit
-  );
-
-  /**
    * Message Feedback
    * End-users can provide feedback messages, facilitating application developers to optimize expected outputs.
    * @param messageId Message ID for which feedback is being provided. (required)
@@ -48,21 +36,6 @@ public interface FeedbackApi {
   })
   @POST("messages/{message_id}/feedbacks")
   Call<StopChatMessageGeneration200Response> postChatMessageFeedback(
-    @Path("message_id") String messageId, @Body MessageFeedbackRequest messageFeedbackRequest
-  );
-
-  /**
-   * Message Feedback
-   * End-users can provide feedback messages, facilitating application developers to optimize expected outputs.
-   * @param messageId Message ID for which feedback is being provided. (required)
-   * @param messageFeedbackRequest  (optional)
-   * @return Call&lt;StopChatMessageGeneration200Response&gt;
-   */
-  @Headers({
-    "Content-Type:application/json"
-  })
-  @POST("messages/{message_id}/feedbacks")
-  Call<StopChatMessageGeneration200Response> postChatMessageFeedback_0(
     @Path("message_id") String messageId, @Body MessageFeedbackRequest messageFeedbackRequest
   );
 
