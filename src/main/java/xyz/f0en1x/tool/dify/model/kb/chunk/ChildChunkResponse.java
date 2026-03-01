@@ -20,6 +20,9 @@ public class ChildChunkResponse implements Serializable {
 
     private static final long serialVersionUID = -2355116895547845511L;
 
+    /**
+     * The created child chunk.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable

@@ -21,11 +21,17 @@ public class UpdateKnowledgeTagRequest implements Serializable {
 
     private static final long serialVersionUID = 6085683830905568355L;
 
+    /**
+     * The ID of the tag to modify.
+     */
     public static final String SERIALIZED_NAME_TAG_ID = "tag_id";
     @JsonProperty(SERIALIZED_NAME_TAG_ID)
     @Nonnull
     private UUID tagId;
 
+    /**
+     * The new name for the tag.
+     */
     public static final String SERIALIZED_NAME_NAME = "name";
     @JsonProperty(SERIALIZED_NAME_NAME)
     @Nonnull

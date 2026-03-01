@@ -19,6 +19,9 @@ public class GetAvailableEmbeddingModels200Response implements Serializable {
 
     private static final long serialVersionUID = -8846583482394846227L;
 
+    /**
+     * A list of available embedding models grouped by provider.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable

@@ -44,21 +44,33 @@ public class DocumentDetailAllOfDocumentProcessRule implements Serializable {
         }
     }
 
+    /**
+     * The processing mode: automatic, custom, or hierarchical.
+     */
     public static final String SERIALIZED_NAME_MODE = "mode";
     @JsonProperty(SERIALIZED_NAME_MODE)
     @Nullable
     private ModeEnum mode;
 
+    /**
+     * The specific rules to apply, used when mode is custom or hierarchical.
+     */
     public static final String SERIALIZED_NAME_RULES = "rules";
     @JsonProperty(SERIALIZED_NAME_RULES)
     @Nullable
     private ProcessRuleRules rules;
 
+    /**
+     * The unique identifier of the process rule.
+     */
     public static final String SERIALIZED_NAME_ID = "id";
     @JsonProperty(SERIALIZED_NAME_ID)
     @Nullable
     private String id;
 
+    /**
+     * The ID of the dataset.
+     */
     public static final String SERIALIZED_NAME_DATASET_ID = "dataset_id";
     @JsonProperty(SERIALIZED_NAME_DATASET_ID)
     @Nullable

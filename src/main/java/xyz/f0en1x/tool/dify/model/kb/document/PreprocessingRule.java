@@ -43,11 +43,17 @@ public class PreprocessingRule implements Serializable {
         }
     }
 
+    /**
+     * The unique identifier for the preprocessing rule.
+     */
     public static final String SERIALIZED_NAME_ID = "id";
     @JsonProperty(SERIALIZED_NAME_ID)
     @Nullable
     private IdEnum id;
 
+    /**
+     * Whether this rule is enabled.
+     */
     public static final String SERIALIZED_NAME_ENABLED = "enabled";
     @JsonProperty(SERIALIZED_NAME_ENABLED)
     @Nullable

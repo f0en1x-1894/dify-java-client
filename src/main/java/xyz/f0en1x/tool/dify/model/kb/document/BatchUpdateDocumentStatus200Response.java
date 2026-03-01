@@ -20,6 +20,9 @@ public class BatchUpdateDocumentStatus200Response implements Serializable {
 
     private static final long serialVersionUID = 7689247101841032674L;
 
+    /**
+     * The result of the operation.
+     */
     public static final String SERIALIZED_NAME_RESULT = "result";
     @JsonProperty(SERIALIZED_NAME_RESULT)
     @Nullable

@@ -20,11 +20,17 @@ public class SegmentationRule implements Serializable {
 
     private static final long serialVersionUID = 5534864759691414316L;
 
+    /**
+     * The custom delimiter used to separate segments.
+     */
     public static final String SERIALIZED_NAME_SEPARATOR = "separator";
     @JsonProperty(SERIALIZED_NAME_SEPARATOR)
     @Nullable
     private String separator;
 
+    /**
+     * The maximum number of tokens allowed in a single segment.
+     */
     public static final String SERIALIZED_NAME_MAX_TOKENS = "max_tokens";
     @JsonProperty(SERIALIZED_NAME_MAX_TOKENS)
     @Nullable

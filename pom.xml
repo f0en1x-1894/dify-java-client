@@ -6,7 +6,7 @@
 
     <groupId>xyz.f0en1x.tool</groupId>
     <artifactId>dify-java-client</artifactId>
-    <version>1.12.1.2026-a</version>
+    <version>1.12.1.202601</version>
     <name>Java Client for Dify</name>
     <url>https://git.f0en1x.xyz/f0en1x/dify-java-client</url>
     <description>A Java Client for Dify</description>
@@ -81,6 +81,11 @@
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>okhttp</artifactId>
+            <version>${okhttp.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>logging-interceptor</artifactId>
             <version>${okhttp.version}</version>
         </dependency>
 

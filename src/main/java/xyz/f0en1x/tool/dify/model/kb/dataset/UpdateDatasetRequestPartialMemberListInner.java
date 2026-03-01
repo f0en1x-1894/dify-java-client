@@ -20,6 +20,9 @@ public class UpdateDatasetRequestPartialMemberListInner implements Serializable 
 
     private static final long serialVersionUID = 1204205053297042563L;
 
+    /**
+     * User ID of the member.
+     */
     public static final String SERIALIZED_NAME_USER_ID = "user_id";
     @JsonProperty(SERIALIZED_NAME_USER_ID)
     @Nonnull

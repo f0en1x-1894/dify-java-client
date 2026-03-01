@@ -20,11 +20,17 @@ public class UpdateDocumentByFileRequestData implements Serializable {
 
     private static final long serialVersionUID = 201905995342862120L;
 
+    /**
+     * New name for the document (optional).
+     */
     public static final String SERIALIZED_NAME_NAME = "name";
     @JsonProperty(SERIALIZED_NAME_NAME)
     @Nullable
     private String name;
 
+    /**
+     * A set of rules for processing a document, including cleaning and segmentation.
+     */
     public static final String SERIALIZED_NAME_PROCESS_RULE = "process_rule";
     @JsonProperty(SERIALIZED_NAME_PROCESS_RULE)
     @Nullable

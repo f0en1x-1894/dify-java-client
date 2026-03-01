@@ -20,6 +20,9 @@ public class CreateChildChunkRequest implements Serializable {
 
     private static final long serialVersionUID = 2211358042021791087L;
 
+    /**
+     * The content of the child chunk.
+     */
     public static final String SERIALIZED_NAME_CONTENT = "content";
     @JsonProperty(SERIALIZED_NAME_CONTENT)
     @Nonnull

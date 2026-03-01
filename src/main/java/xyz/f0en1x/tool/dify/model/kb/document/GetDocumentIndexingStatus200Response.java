@@ -22,6 +22,9 @@ public class GetDocumentIndexingStatus200Response implements Serializable {
 
     private static final long serialVersionUID = 7483725064074952373L;
 
+    /**
+     * Indexing status of the documents in the batch.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable

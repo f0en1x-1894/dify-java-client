@@ -17,11 +17,17 @@ public class RetrievedSegment implements Serializable {
 
     private static final long serialVersionUID = -2454691229706881932L;
 
+    /**
+     * The retrieved segment.
+     */
     public static final String SERIALIZED_NAME_SEGMENT = "segment";
     @JsonProperty(SERIALIZED_NAME_SEGMENT)
     @Nullable
     private RetrievedSegmentSegment segment;
 
+    /**
+     * The relevance score of the segment.
+     */
     public static final String SERIALIZED_NAME_SCORE = "score";
     @JsonProperty(SERIALIZED_NAME_SCORE)
     @Nullable

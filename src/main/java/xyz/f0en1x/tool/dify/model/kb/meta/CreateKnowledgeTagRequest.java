@@ -20,6 +20,9 @@ public class CreateKnowledgeTagRequest implements Serializable {
 
     private static final long serialVersionUID = -2343104132253167556L;
 
+    /**
+     * The name of the new tag.
+     */
     public static final String SERIALIZED_NAME_NAME = "name";
     @JsonProperty(SERIALIZED_NAME_NAME)
     @Nonnull

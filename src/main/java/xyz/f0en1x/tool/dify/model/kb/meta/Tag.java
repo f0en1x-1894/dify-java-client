@@ -21,21 +21,33 @@ public class Tag implements Serializable {
 
     private static final long serialVersionUID = 5128595439517483794L;
 
+    /**
+     * The unique identifier of the tag.
+     */
     public static final String SERIALIZED_NAME_ID = "id";
     @JsonProperty(SERIALIZED_NAME_ID)
     @Nullable
     private UUID id;
 
+    /**
+     * The name of the tag.
+     */
     public static final String SERIALIZED_NAME_NAME = "name";
     @JsonProperty(SERIALIZED_NAME_NAME)
     @Nullable
     private String name;
 
+    /**
+     * The type of the tag.
+     */
     public static final String SERIALIZED_NAME_TYPE = "type";
     @JsonProperty(SERIALIZED_NAME_TYPE)
     @Nullable
     private String type;
 
+    /**
+     * The number of datasets bound to this tag.
+     */
     public static final String SERIALIZED_NAME_BINDING_COUNT = "binding_count";
     @JsonProperty(SERIALIZED_NAME_BINDING_COUNT)
     @Nullable

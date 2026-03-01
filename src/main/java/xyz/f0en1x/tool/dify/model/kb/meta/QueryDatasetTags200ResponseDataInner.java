@@ -21,11 +21,17 @@ public class QueryDatasetTags200ResponseDataInner implements Serializable {
 
     private static final long serialVersionUID = -5787815742984481637L;
 
+    /**
+     * The unique identifier of the tag.
+     */
     public static final String SERIALIZED_NAME_ID = "id";
     @JsonProperty(SERIALIZED_NAME_ID)
     @Nullable
     private UUID id;
 
+    /**
+     * The name of the tag.
+     */
     public static final String SERIALIZED_NAME_NAME = "name";
     @JsonProperty(SERIALIZED_NAME_NAME)
     @Nullable

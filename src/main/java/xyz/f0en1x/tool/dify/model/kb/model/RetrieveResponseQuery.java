@@ -17,6 +17,9 @@ public class RetrieveResponseQuery implements Serializable {
 
     private static final long serialVersionUID = 4743614586882757891L;
 
+    /**
+     * The content of the query.
+     */
     public static final String SERIALIZED_NAME_CONTENT = "content";
     @JsonProperty(SERIALIZED_NAME_CONTENT)
     @Nullable

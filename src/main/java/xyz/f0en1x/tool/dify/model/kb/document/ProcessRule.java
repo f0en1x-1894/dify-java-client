@@ -44,11 +44,17 @@ public class ProcessRule implements Serializable {
         }
     }
 
+    /**
+     * The processing mode: automatic, custom, or hierarchical.
+     */
     public static final String SERIALIZED_NAME_MODE = "mode";
     @JsonProperty(SERIALIZED_NAME_MODE)
     @Nullable
     private ModeEnum mode;
 
+    /**
+     * The specific rules to apply, used when mode is 'custom' or 'hierarchical'.
+     */
     public static final String SERIALIZED_NAME_RULES = "rules";
     @JsonProperty(SERIALIZED_NAME_RULES)
     @Nullable

@@ -21,6 +21,9 @@ public class DeleteKnowledgeTagRequest implements Serializable {
 
     private static final long serialVersionUID = 6791676146819720494L;
 
+    /**
+     * The ID of the tag to delete.
+     */
     public static final String SERIALIZED_NAME_TAG_ID = "tag_id";
     @JsonProperty(SERIALIZED_NAME_TAG_ID)
     @Nonnull

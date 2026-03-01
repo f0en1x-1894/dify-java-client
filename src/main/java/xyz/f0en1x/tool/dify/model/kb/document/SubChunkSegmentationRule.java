@@ -20,16 +20,25 @@ public class SubChunkSegmentationRule implements Serializable {
 
     private static final long serialVersionUID = 8633213619157993948L;
 
+    /**
+     * The delimiter for sub-chunking.
+     */
     public static final String SERIALIZED_NAME_SEPARATOR = "separator";
     @JsonProperty(SERIALIZED_NAME_SEPARATOR)
     @Nullable
     private String separator;
 
+    /**
+     * The maximum token length for a sub-chunk.
+     */
     public static final String SERIALIZED_NAME_MAX_TOKENS = "max_tokens";
     @JsonProperty(SERIALIZED_NAME_MAX_TOKENS)
     @Nullable
     private Integer maxTokens;
 
+    /**
+     * The number of overlapping tokens between adjacent sub-chunks.
+     */
     public static final String SERIALIZED_NAME_CHUNK_OVERLAP = "chunk_overlap";
     @JsonProperty(SERIALIZED_NAME_CHUNK_OVERLAP)
     @Nullable

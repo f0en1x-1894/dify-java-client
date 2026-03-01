@@ -23,11 +23,17 @@ public class BindTagsToDatasetRequest implements Serializable {
 
     private static final long serialVersionUID = -4336323233706284765L;
 
+    /**
+     * The ID of the dataset to bind tags to.
+     */
     public static final String SERIALIZED_NAME_TARGET_ID = "target_id";
     @JsonProperty(SERIALIZED_NAME_TARGET_ID)
     @Nonnull
     private UUID targetId;
 
+    /**
+     * A list of tag IDs to bind.
+     */
     public static final String SERIALIZED_NAME_TAG_IDS = "tag_ids";
     @JsonProperty(SERIALIZED_NAME_TAG_IDS)
     @Nonnull

@@ -20,6 +20,9 @@ public class UpdateSegmentRequest implements Serializable {
 
     private static final long serialVersionUID = -2855496375465992565L;
 
+    /**
+     * The segment data to update.
+     */
     public static final String SERIALIZED_NAME_SEGMENT = "segment";
     @JsonProperty(SERIALIZED_NAME_SEGMENT)
     @Nullable

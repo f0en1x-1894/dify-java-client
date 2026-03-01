@@ -20,11 +20,17 @@ public class RetrievalModelRerankingModel implements Serializable {
 
     private static final long serialVersionUID = 954704570860746199L;
 
+    /**
+     * The provider of the rerank model.
+     */
     public static final String SERIALIZED_NAME_RERANKING_PROVIDER_NAME = "reranking_provider_name";
     @JsonProperty(SERIALIZED_NAME_RERANKING_PROVIDER_NAME)
     @Nullable
     private String rerankingProviderName;
 
+    /**
+     * The name of the rerank model.
+     */
     public static final String SERIALIZED_NAME_RERANKING_MODEL_NAME = "reranking_model_name";
     @JsonProperty(SERIALIZED_NAME_RERANKING_MODEL_NAME)
     @Nullable

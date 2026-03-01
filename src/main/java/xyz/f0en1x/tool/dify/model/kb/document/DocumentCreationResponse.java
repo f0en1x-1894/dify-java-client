@@ -20,11 +20,17 @@ public class DocumentCreationResponse implements Serializable {
 
     private static final long serialVersionUID = -2652446051940791023L;
 
+    /**
+     * The created document.
+     */
     public static final String SERIALIZED_NAME_DOCUMENT = "document";
     @JsonProperty(SERIALIZED_NAME_DOCUMENT)
     @Nullable
     private Document document;
 
+    /**
+     * A batch identifier for tracking indexing progress.
+     */
     public static final String SERIALIZED_NAME_BATCH = "batch";
     @JsonProperty(SERIALIZED_NAME_BATCH)
     @Nullable

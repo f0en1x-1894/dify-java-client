@@ -20,11 +20,17 @@ public class SegmentDetailResponse implements Serializable {
 
     private static final long serialVersionUID = -4211562907427777097L;
 
+    /**
+     * Detailed information about the segment.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable
     private Segment data;
 
+    /**
+     * The format of the indexed content.
+     */
     public static final String SERIALIZED_NAME_DOC_FORM = "doc_form";
     @JsonProperty(SERIALIZED_NAME_DOC_FORM)
     @Nullable

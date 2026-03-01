@@ -26,11 +26,17 @@ public class CreateDatasetRequest implements Serializable {
 
     private static final long serialVersionUID = -6570763546857839701L;
 
+    /**
+     * Name of the knowledge base.
+     */
     public static final String SERIALIZED_NAME_NAME = "name";
     @JsonProperty(SERIALIZED_NAME_NAME)
     @Nonnull
     private String name;
 
+    /**
+     * Description of the knowledge base (optional).
+     */
     public static final String SERIALIZED_NAME_DESCRIPTION = "description";
     @JsonProperty(SERIALIZED_NAME_DESCRIPTION)
     @Nullable
@@ -56,6 +62,9 @@ public class CreateDatasetRequest implements Serializable {
         }
     }
 
+    /**
+     * The indexing technique to use.
+     */
     public static final String SERIALIZED_NAME_INDEXING_TECHNIQUE = "indexing_technique";
     @JsonProperty(SERIALIZED_NAME_INDEXING_TECHNIQUE)
     @Nullable
@@ -82,6 +91,9 @@ public class CreateDatasetRequest implements Serializable {
         }
     }
 
+    /**
+     * Access permissions for the knowledge base.
+     */
     public static final String SERIALIZED_NAME_PERMISSION = "permission";
     @JsonProperty(SERIALIZED_NAME_PERMISSION)
     @Nullable
@@ -107,36 +119,57 @@ public class CreateDatasetRequest implements Serializable {
         }
     }
 
+    /**
+     * The provider of the knowledge base.
+     */
     public static final String SERIALIZED_NAME_PROVIDER = "provider";
     @JsonProperty(SERIALIZED_NAME_PROVIDER)
     @Nullable
     private ProviderEnum provider;
 
+    /**
+     * ID of the external knowledge API (if provider is 'external').
+     */
     public static final String SERIALIZED_NAME_EXTERNAL_KNOWLEDGE_API_ID = "external_knowledge_api_id";
     @JsonProperty(SERIALIZED_NAME_EXTERNAL_KNOWLEDGE_API_ID)
     @Nullable
     private String externalKnowledgeApiId;
 
+    /**
+     * ID of the external knowledge (if provider is 'external').
+     */
     public static final String SERIALIZED_NAME_EXTERNAL_KNOWLEDGE_ID = "external_knowledge_id";
     @JsonProperty(SERIALIZED_NAME_EXTERNAL_KNOWLEDGE_ID)
     @Nullable
     private String externalKnowledgeId;
 
+    /**
+     * Name of the embedding model.
+     */
     public static final String SERIALIZED_NAME_EMBEDDING_MODEL = "embedding_model";
     @JsonProperty(SERIALIZED_NAME_EMBEDDING_MODEL)
     @Nullable
     private String embeddingModel;
 
+    /**
+     * Provider of the embedding model.
+     */
     public static final String SERIALIZED_NAME_EMBEDDING_MODEL_PROVIDER = "embedding_model_provider";
     @JsonProperty(SERIALIZED_NAME_EMBEDDING_MODEL_PROVIDER)
     @Nullable
     private String embeddingModelProvider;
 
+    /**
+     * The retrieval model configuration.
+     */
     public static final String SERIALIZED_NAME_RETRIEVAL_MODEL = "retrieval_model";
     @JsonProperty(SERIALIZED_NAME_RETRIEVAL_MODEL)
     @Nullable
     private RetrievalModel retrievalModel;
 
+    /**
+     * Configuration for Summary Auto-Gen.
+     */
     public static final String SERIALIZED_NAME_SUMMARY_INDEX_SETTING = "summary_index_setting";
     @JsonProperty(SERIALIZED_NAME_SUMMARY_INDEX_SETTING)
     @Nullable

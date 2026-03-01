@@ -21,11 +21,17 @@ public class UnbindTagFromDatasetRequest implements Serializable {
 
     private static final long serialVersionUID = -8607973825267635947L;
 
+    /**
+     * The ID of the dataset.
+     */
     public static final String SERIALIZED_NAME_TARGET_ID = "target_id";
     @JsonProperty(SERIALIZED_NAME_TARGET_ID)
     @Nonnull
     private UUID targetId;
 
+    /**
+     * The ID of the tag to unbind.
+     */
     public static final String SERIALIZED_NAME_TAG_ID = "tag_id";
     @JsonProperty(SERIALIZED_NAME_TAG_ID)
     @Nonnull

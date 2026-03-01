@@ -22,11 +22,17 @@ public class QueryDatasetTags200Response implements Serializable {
 
     private static final long serialVersionUID = -1595229680845891306L;
 
+    /**
+     * A list of tags bound to the dataset.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable
     private List<QueryDatasetTags200ResponseDataInner> data = new ArrayList<>();
 
+    /**
+     * Total number of tags.
+     */
     public static final String SERIALIZED_NAME_TOTAL = "total";
     @JsonProperty(SERIALIZED_NAME_TOTAL)
     @Nullable

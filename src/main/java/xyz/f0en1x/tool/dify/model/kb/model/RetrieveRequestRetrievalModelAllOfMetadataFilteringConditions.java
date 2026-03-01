@@ -42,11 +42,17 @@ public class RetrieveRequestRetrievalModelAllOfMetadataFilteringConditions imple
         }
     }
 
+    /**
+     * The logical operator for combining conditions.
+     */
     public static final String SERIALIZED_NAME_LOGICAL_OPERATOR = "logical_operator";
     @JsonProperty(SERIALIZED_NAME_LOGICAL_OPERATOR)
     @Nullable
     private LogicalOperatorEnum logicalOperator;
 
+    /**
+     * List of conditions for filtering.
+     */
     public static final String SERIALIZED_NAME_CONDITIONS = "conditions";
     @JsonProperty(SERIALIZED_NAME_CONDITIONS)
     @Nullable

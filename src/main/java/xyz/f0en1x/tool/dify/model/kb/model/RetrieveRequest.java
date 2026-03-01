@@ -21,11 +21,17 @@ public class RetrieveRequest implements Serializable {
 
     private static final long serialVersionUID = 5241734405051459433L;
 
+    /**
+     * The search query string.
+     */
     public static final String SERIALIZED_NAME_QUERY = "query";
     @JsonProperty(SERIALIZED_NAME_QUERY)
     @Nonnull
     private String query;
 
+    /**
+     * The retrieval model configuration.
+     */
     public static final String SERIALIZED_NAME_RETRIEVAL_MODEL = "retrieval_model";
     @JsonProperty(SERIALIZED_NAME_RETRIEVAL_MODEL)
     @Nullable

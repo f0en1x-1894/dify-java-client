@@ -25,11 +25,17 @@ public class ProcessRuleRules implements Serializable {
 
     private static final long serialVersionUID = -1342267045386127708L;
 
+    /**
+     * The preprocessing rules to apply.
+     */
     public static final String SERIALIZED_NAME_PRE_PROCESSING_RULES = "pre_processing_rules";
     @JsonProperty(SERIALIZED_NAME_PRE_PROCESSING_RULES)
     @Nullable
     private List<PreprocessingRule> preProcessingRules = new ArrayList<>();
 
+    /**
+     * Rules for segmenting document content into chunks.
+     */
     public static final String SERIALIZED_NAME_SEGMENTATION = "segmentation";
     @JsonProperty(SERIALIZED_NAME_SEGMENTATION)
     @Nullable
@@ -55,11 +61,17 @@ public class ProcessRuleRules implements Serializable {
         }
     }
 
+    /**
+     * Retrieval mode for parent chunks in hierarchical mode.
+     */
     public static final String SERIALIZED_NAME_PARENT_MODE = "parent_mode";
     @JsonProperty(SERIALIZED_NAME_PARENT_MODE)
     @Nullable
     private ParentModeEnum parentMode;
 
+    /**
+     * Rules for segmenting parent chunks into smaller child chunks.
+     */
     public static final String SERIALIZED_NAME_SUBCHUNK_SEGMENTATION = "subchunk_segmentation";
     @JsonProperty(SERIALIZED_NAME_SUBCHUNK_SEGMENTATION)
     @Nullable

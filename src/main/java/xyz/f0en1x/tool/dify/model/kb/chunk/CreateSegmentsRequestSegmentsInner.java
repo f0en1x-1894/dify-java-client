@@ -23,16 +23,25 @@ public class CreateSegmentsRequestSegmentsInner implements Serializable {
 
     private static final long serialVersionUID = 8632466940842250490L;
 
+    /**
+     * The text content of the chunk (or question in Q&amp;A mode).
+     */
     public static final String SERIALIZED_NAME_CONTENT = "content";
     @JsonProperty(SERIALIZED_NAME_CONTENT)
     @Nonnull
     private String content;
 
+    /**
+     * The answer content, required if the document is in Q&amp;A mode.
+     */
     public static final String SERIALIZED_NAME_ANSWER = "answer";
     @JsonProperty(SERIALIZED_NAME_ANSWER)
     @Nullable
     private String answer;
 
+    /**
+     * Keywords associated with the chunk.
+     */
     public static final String SERIALIZED_NAME_KEYWORDS = "keywords";
     @JsonProperty(SERIALIZED_NAME_KEYWORDS)
     @Nullable

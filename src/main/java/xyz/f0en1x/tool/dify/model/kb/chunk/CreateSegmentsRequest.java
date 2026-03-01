@@ -22,6 +22,9 @@ public class CreateSegmentsRequest implements Serializable {
 
     private static final long serialVersionUID = 2365548802547078644L;
 
+    /**
+     * The list of segments to create.
+     */
     public static final String SERIALIZED_NAME_SEGMENTS = "segments";
     @JsonProperty(SERIALIZED_NAME_SEGMENTS)
     @Nullable

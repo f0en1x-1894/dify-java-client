@@ -22,31 +22,49 @@ public class SegmentPaginatedResponse implements Serializable {
 
     private static final long serialVersionUID = -8497852911850021334L;
 
+    /**
+     * A list of segments.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable
     private List<Segment> data = new ArrayList<>();
 
+    /**
+     * The format of the indexed content.
+     */
     public static final String SERIALIZED_NAME_DOC_FORM = "doc_form";
     @JsonProperty(SERIALIZED_NAME_DOC_FORM)
     @Nullable
     private String docForm;
 
+    /**
+     * Whether there are more segments to retrieve.
+     */
     public static final String SERIALIZED_NAME_HAS_MORE = "has_more";
     @JsonProperty(SERIALIZED_NAME_HAS_MORE)
     @Nullable
     private Boolean hasMore;
 
+    /**
+     * Number of items to return per page.
+     */
     public static final String SERIALIZED_NAME_LIMIT = "limit";
     @JsonProperty(SERIALIZED_NAME_LIMIT)
     @Nullable
     private Integer limit;
 
+    /**
+     * Total number of segments.
+     */
     public static final String SERIALIZED_NAME_TOTAL = "total";
     @JsonProperty(SERIALIZED_NAME_TOTAL)
     @Nullable
     private Integer total;
 
+    /**
+     * Page number for pagination.
+     */
     public static final String SERIALIZED_NAME_PAGE = "page";
     @JsonProperty(SERIALIZED_NAME_PAGE)
     @Nullable

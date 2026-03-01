@@ -23,31 +23,49 @@ public class UpdateSegmentRequestSegment implements Serializable {
 
     private static final long serialVersionUID = -7170810754379404832L;
 
+    /**
+     * The text content of the chunk (or question in Q&amp;A mode).
+     */
     public static final String SERIALIZED_NAME_CONTENT = "content";
     @JsonProperty(SERIALIZED_NAME_CONTENT)
     @Nonnull
     private String content;
 
+    /**
+     * The answer content, required if the document is in Q&amp;A mode.
+     */
     public static final String SERIALIZED_NAME_ANSWER = "answer";
     @JsonProperty(SERIALIZED_NAME_ANSWER)
     @Nullable
     private String answer;
 
+    /**
+     * Keywords associated with the chunk.
+     */
     public static final String SERIALIZED_NAME_KEYWORDS = "keywords";
     @JsonProperty(SERIALIZED_NAME_KEYWORDS)
     @Nullable
     private List<String> keywords = new ArrayList<>();
 
+    /**
+     * The summary of the segment.
+     */
     public static final String SERIALIZED_NAME_SUMMARY = "summary";
     @JsonProperty(SERIALIZED_NAME_SUMMARY)
     @Nullable
     private String summary;
 
+    /**
+     * Whether the segment is enabled.
+     */
     public static final String SERIALIZED_NAME_ENABLED = "enabled";
     @JsonProperty(SERIALIZED_NAME_ENABLED)
     @Nullable
     private Boolean enabled;
 
+    /**
+     * Whether to regenerate child chunks (hierarchical mode).
+     */
     public static final String SERIALIZED_NAME_REGENERATE_CHILD_CHUNKS = "regenerate_child_chunks";
     @JsonProperty(SERIALIZED_NAME_REGENERATE_CHILD_CHUNKS)
     @Nullable

@@ -22,11 +22,17 @@ public class SegmentListResponse implements Serializable {
 
     private static final long serialVersionUID = 2145416042577145614L;
 
+    /**
+     * A list of segments.
+     */
     public static final String SERIALIZED_NAME_DATA = "data";
     @JsonProperty(SERIALIZED_NAME_DATA)
     @Nullable
     private List<Segment> data = new ArrayList<>();
 
+    /**
+     * The format of the indexed content.
+     */
     public static final String SERIALIZED_NAME_DOC_FORM = "doc_form";
     @JsonProperty(SERIALIZED_NAME_DOC_FORM)
     @Nullable
