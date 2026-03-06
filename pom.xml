@@ -6,7 +6,7 @@
 
     <groupId>xyz.f0en1x.tool</groupId>
     <artifactId>dify-java-client</artifactId>
-    <version>1.12.1.202601</version>
+    <version>1.12.1.2026-SNAPSHOT</version>
     <name>Java Client for Dify</name>
     <url>https://git.f0en1x.xyz/f0en1x/dify-java-client</url>
     <description>A Java Client for Dify</description>
